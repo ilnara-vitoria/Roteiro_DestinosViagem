@@ -1,0 +1,44 @@
+package com.example.destinosviagem
+
+import android.content.Context
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.BaseAdapter
+import android.widget.ImageView
+import android.widget.TextView
+
+class DestinoAdapter(
+    private val context: Context,
+    private val destinos: List<Destino>
+) : BaseAdapter() {
+
+    private class ViewHolder(view: View) {
+        val img: ImageView = view.findViewById(R.id.imgDestino)
+        val nome: TextView = view.findViewById(R.id.txtNomeDestino)
+    }
+
+    override fun getCount(): Int = destinos.size
+    override fun getItem(position: Int): Any = destinos[position]
+    override fun getItemId(position: Int): Long = position.toLong()
+
+    override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+        val view: View
+        val holder: ViewHolder
+
+        if (convertView == null) {
+            view = LayoutInflater.from(context).inflate(R.layout.item_destino, parent, false)
+            holder = ViewHolder(view)
+            view.tag = holder
+        } else {
+            view = convertView
+            holder = view.tag as ViewHolder
+        }
+
+        val destino = destinos[position]
+        holder.nome.text = destino.nome
+        holder.img.setImageResource(destino.imagemResId)
+
+        return view
+    }
+}
